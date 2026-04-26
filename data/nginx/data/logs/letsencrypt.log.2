@@ -1,0 +1,485 @@
+2026-03-09 16:38:26,604:DEBUG:certbot._internal.main:certbot version: 5.3.1
+2026-03-09 16:38:26,604:DEBUG:certbot._internal.main:Location of certbot entry point: /opt/certbot/bin/certbot
+2026-03-09 16:38:26,604:DEBUG:certbot._internal.main:Arguments: ['--config', '/etc/letsencrypt.ini', '--work-dir', '/tmp/letsencrypt-lib', '--logs-dir', '/data/logs', '--cert-name', 'npm-7', '--agree-tos', '--authenticator', 'webroot', '-m', 'titovvvlad@gmail.com', '--preferred-challenges', 'http', '--domains', 'sinqly.app,sinqly.ru']
+2026-03-09 16:38:26,605:DEBUG:certbot._internal.main:Discovered plugins: PluginsRegistry(PluginEntryPoint#manual,PluginEntryPoint#null,PluginEntryPoint#standalone,PluginEntryPoint#webroot)
+2026-03-09 16:38:26,617:DEBUG:certbot._internal.log:Root logging level set at 30
+2026-03-09 16:38:26,618:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-03-09 16:38:26,618:DEBUG:certbot._internal.plugins.selection:Single candidate plugin: * webroot
+Description: Saves the necessary validation files to a .well-known/acme-challenge/ directory within the nominated webroot path. A separate HTTP server must be running and serving files from the webroot path. HTTP challenge only (wildcards not supported).
+Interfaces: Authenticator, Plugin
+Entry point: EntryPoint(name='webroot', value='certbot._internal.plugins.webroot:Authenticator', group='certbot.plugins')
+Initialized: <certbot._internal.plugins.webroot.Authenticator object at 0x7f9291681b10>
+Prep: True
+2026-03-09 16:38:26,618:DEBUG:certbot._internal.plugins.selection:Selected authenticator <certbot._internal.plugins.webroot.Authenticator object at 0x7f9291681b10> and installer None
+2026-03-09 16:38:26,618:INFO:certbot._internal.plugins.selection:Plugins selected: Authenticator webroot, Installer None
+2026-03-09 16:38:26,665:DEBUG:certbot._internal.main:Picked account: <Account(RegistrationResource(body=Registration(key=None, contact=(), agreement=None, status=None, terms_of_service_agreed=None, only_return_existing=None, external_account_binding=None), uri='https://acme-v02.api.letsencrypt.org/acme/acct/3129824482', new_authzr_uri=None, terms_of_service=None), b49608f026948f26eb7bc4be542f929e, Meta(creation_dt=datetime.datetime(2026, 3, 9, 13, 27, 53, tzinfo=datetime.timezone.utc), creation_host='0d8d2bad4548', register_to_eff=None))>
+2026-03-09 16:38:26,666:DEBUG:acme.client:Sending GET request to https://acme-v02.api.letsencrypt.org/directory.
+2026-03-09 16:38:26,668:DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): acme-v02.api.letsencrypt.org:443
+2026-03-09 16:38:27,198:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "GET /directory HTTP/1.1" 200 1033
+2026-03-09 16:38:27,199:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:27 GMT
+Content-Type: application/json
+Content-Length: 1033
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "Zwl5rnIuPXI": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "https://acme-v02.api.letsencrypt.org/acme/key-change",
+  "meta": {
+    "caaIdentities": [
+      "letsencrypt.org"
+    ],
+    "profiles": {
+      "classic": "https://letsencrypt.org/docs/profiles#classic",
+      "shortlived": "https://letsencrypt.org/docs/profiles#shortlived",
+      "tlsclient": "https://letsencrypt.org/docs/profiles#tlsclient",
+      "tlsserver": "https://letsencrypt.org/docs/profiles#tlsserver"
+    },
+    "termsOfService": "https://letsencrypt.org/documents/LE-SA-v1.6-August-18-2025.pdf",
+    "website": "https://letsencrypt.org"
+  },
+  "newAccount": "https://acme-v02.api.letsencrypt.org/acme/new-acct",
+  "newNonce": "https://acme-v02.api.letsencrypt.org/acme/new-nonce",
+  "newOrder": "https://acme-v02.api.letsencrypt.org/acme/new-order",
+  "renewalInfo": "https://acme-v02.api.letsencrypt.org/acme/renewal-info",
+  "revokeCert": "https://acme-v02.api.letsencrypt.org/acme/revoke-cert"
+}
+2026-03-09 16:38:27,200:DEBUG:certbot._internal.display.obj:Notifying user: Requesting a certificate for sinqly.app and sinqly.ru
+2026-03-09 16:38:27,203:DEBUG:acme.client:Requesting fresh nonce
+2026-03-09 16:38:27,203:DEBUG:acme.client:Sending HEAD request to https://acme-v02.api.letsencrypt.org/acme/new-nonce.
+2026-03-09 16:38:27,380:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "HEAD /acme/new-nonce HTTP/1.1" 200 0
+2026-03-09 16:38:27,380:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:27 GMT
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: -nJW0ld33UNey9FAsaeMPQjT4Njko2gIRZR1vv09f_InMps8daM
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+
+2026-03-09 16:38:27,381:DEBUG:acme.client:Storing nonce: -nJW0ld33UNey9FAsaeMPQjT4Njko2gIRZR1vv09f_InMps8daM
+2026-03-09 16:38:27,381:DEBUG:acme.client:JWS payload:
+b'{\n  "identifiers": [\n    {\n      "type": "dns",\n      "value": "sinqly.app"\n    },\n    {\n      "type": "dns",\n      "value": "sinqly.ru"\n    }\n  ]\n}'
+2026-03-09 16:38:27,382:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/new-order:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkMzNVTmV5OUZBc2FlTVBRalQ0TmprbzJnSVJaUjF2djA5Zl9Jbk1wczhkYU0iLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL25ldy1vcmRlciJ9",
+  "signature": "hKOYb5SuRYyudRRWteFjBR49HewPv9C6KL_CBRObCaL4JLStVbNpcEZIQUOsQJpKVH7m1Wk5je2D1cKBs3_9Gu0ec4fH7xHKaU_FKAz0-uBvrzmURrUEODJmJtZHFmCVI70CBv7r8L5X-1LetVqdWdNfCXBJnZ_tGDzpHSt1IhycqCRX_-AFTVn1pgeZojnoUWpmIwQcKoniIp8X-T-Eh2hb4T07mf6ZZWGj-Pb5vjTU1kCJbQ8KdH43HbhJHRyPPJVquQl2wMjOuhE8hfLN82gcJVkeu6aTGuHHjcywS-Ex3VtUeIE6KGBhkErRIo2HcsfvKgneDrsbVkqThb-Gqw",
+  "payload": "ewogICJpZGVudGlmaWVycyI6IFsKICAgIHsKICAgICAgInR5cGUiOiAiZG5zIiwKICAgICAgInZhbHVlIjogInNpbnFseS5hcHAiCiAgICB9LAogICAgewogICAgICAidHlwZSI6ICJkbnMiLAogICAgICAidmFsdWUiOiAic2lucWx5LnJ1IgogICAgfQogIF0KfQ"
+}
+2026-03-09 16:38:27,610:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/new-order HTTP/1.1" 201 482
+2026-03-09 16:38:27,610:DEBUG:acme.client:Received response:
+HTTP 201
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:27 GMT
+Content-Type: application/json
+Content-Length: 482
+Connection: keep-alive
+Boulder-Requester: 3129824482
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3129824482/488806292842
+Replay-Nonce: -nJW0ld3KXL3XXyJfq3S2lTe5U9NT22N3bu373UDj_5jD72bgA8
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "ready",
+  "expires": "2026-03-16T16:38:27Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "sinqly.app"
+    },
+    {
+      "type": "dns",
+      "value": "sinqly.ru"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670622237232",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670618058272"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3129824482/488806292842"
+}
+2026-03-09 16:38:27,610:DEBUG:acme.client:Storing nonce: -nJW0ld3KXL3XXyJfq3S2lTe5U9NT22N3bu373UDj_5jD72bgA8
+2026-03-09 16:38:27,611:DEBUG:acme.client:JWS payload:
+b''
+2026-03-09 16:38:27,611:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670622237232:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkM0tYTDNYWHlKZnEzUzJsVGU1VTlOVDIyTjNidTM3M1VEal81akQ3MmJnQTgiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMxMjk4MjQ0ODIvNjcwNjIyMjM3MjMyIn0",
+  "signature": "cGNYh5hbx8oKbL04EwP47-SUThJ_bTZXEHrwMwupv8vzI6rJ4weXHBs7WzkzfFInuSJqq4IrZThWHMv0YMQMa44P6GvLv_gDiOX81eiPsDyOgyBc-xWsSHjfJCeGD7u7yopSmTzIWf3g7dd1cRS7itHHP4hUaDUsW9YD4AbQP7ZDb2TK-534xoXDMBUK5h0nOcHLxEhqjcgQbxuG0GFBtU8X9LZp1BTRmYS8sbgYpyq97ISU7ZZz1FDLDg7l7JRKyzO5Vl6gLnIPxQ1R4nma-yzAxV8GzOee8YJQvGAtKTKy0oybbY0hXGlhF8OvBeE4iiT0tOFYxmhzRW42kDfI4A",
+  "payload": ""
+}
+2026-03-09 16:38:27,791:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3129824482/670622237232 HTTP/1.1" 200 1068
+2026-03-09 16:38:27,791:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:27 GMT
+Content-Type: application/json
+Content-Length: 1068
+Connection: keep-alive
+Boulder-Requester: 3129824482
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: -nJW0ld3LSfbEXNNnZPc8OJd3Ij8SleFvBTaFK3GisyK7_2iy4Q
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "sinqly.app"
+  },
+  "status": "valid",
+  "expires": "2026-04-08T16:35:17Z",
+  "challenges": [
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3129824482/670622237232/wG1DBA",
+      "status": "valid",
+      "validated": "2026-03-09T16:35:12Z",
+      "token": "rcZRCUVzZnyyiTbr1Dj2wk_9QfK5t7ZqowWARetBigM",
+      "validationRecord": [
+        {
+          "url": "http://sinqly.app/.well-known/acme-challenge/rcZRCUVzZnyyiTbr1Dj2wk_9QfK5t7ZqowWARetBigM",
+          "hostname": "sinqly.app",
+          "port": "80",
+          "addressesResolved": [
+            "155.212.210.225"
+          ],
+          "addressUsed": "155.212.210.225"
+        },
+        {
+          "url": "https://sinqly.app/.well-known/acme-challenge/rcZRCUVzZnyyiTbr1Dj2wk_9QfK5t7ZqowWARetBigM",
+          "hostname": "sinqly.app",
+          "port": "443",
+          "addressesResolved": [
+            "155.212.210.225"
+          ],
+          "addressUsed": "155.212.210.225"
+        }
+      ]
+    }
+  ]
+}
+2026-03-09 16:38:27,791:DEBUG:acme.client:Storing nonce: -nJW0ld3LSfbEXNNnZPc8OJd3Ij8SleFvBTaFK3GisyK7_2iy4Q
+2026-03-09 16:38:27,791:DEBUG:acme.client:JWS payload:
+b''
+2026-03-09 16:38:27,792:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670618058272:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkM0xTZmJFWE5OblpQYzhPSmQzSWo4U2xlRnZCVGFGSzNHaXN5SzdfMml5NFEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2F1dGh6LzMxMjk4MjQ0ODIvNjcwNjE4MDU4MjcyIn0",
+  "signature": "u9f3CcgEtzQIxDIqUV1okD5AgdKOeX-GeVKcRNchkqO6ZkI7Zhf0G60HAL269NhLw51sVXANovGfASy-gVW1xL-2-mEAxVbmIseo-k0VCIUEQ_0RtsIpyxXbBFMOeVXSu0nHnUUAVzTmjFD2RyjLdssjZ-LVt2ZRxYuXOxse_E5vFIuGvh8KgFmLHfUtdF9wYwBtMyjivd1n_8UMVeClGACXbwA_knmubVNmaSF7c0G0mpSTy9jdHRnWkQMOs3ZNdhwTyFWSNP_Go5wD_V4CqMiUAZH3vSlh3uVITz29cM2VaYbN-n6uajt9F9KqKMYG_jDesbo06Kmp-ntP0uWoZQ",
+  "payload": ""
+}
+2026-03-09 16:38:27,971:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/authz/3129824482/670618058272 HTTP/1.1" 200 754
+2026-03-09 16:38:27,971:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:27 GMT
+Content-Type: application/json
+Content-Length: 754
+Connection: keep-alive
+Boulder-Requester: 3129824482
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Replay-Nonce: tt1sC_iXAZCuODc3Gq-RYdPfb_XvuK2JCKBXT8IY8XyDq14kpHs
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "identifier": {
+    "type": "dns",
+    "value": "sinqly.ru"
+  },
+  "status": "valid",
+  "expires": "2026-04-08T16:22:57Z",
+  "challenges": [
+    {
+      "type": "http-01",
+      "url": "https://acme-v02.api.letsencrypt.org/acme/chall/3129824482/670618058272/k7aWsw",
+      "status": "valid",
+      "validated": "2026-03-09T16:22:54Z",
+      "token": "A9ACve6Kw7mQ02Bp46AQfwblNBN_XcxJdBbr-ui4MX4",
+      "validationRecord": [
+        {
+          "url": "http://sinqly.ru/.well-known/acme-challenge/A9ACve6Kw7mQ02Bp46AQfwblNBN_XcxJdBbr-ui4MX4",
+          "hostname": "sinqly.ru",
+          "port": "80",
+          "addressesResolved": [
+            "155.212.210.225"
+          ],
+          "addressUsed": "155.212.210.225"
+        }
+      ]
+    }
+  ]
+}
+2026-03-09 16:38:27,972:DEBUG:acme.client:Storing nonce: tt1sC_iXAZCuODc3Gq-RYdPfb_XvuK2JCKBXT8IY8XyDq14kpHs
+2026-03-09 16:38:27,972:DEBUG:certbot._internal.client:CSR: CSR(file=None, data=b'-----BEGIN CERTIFICATE REQUEST-----\nMIIBLDCBsgIBADAAMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEd9aHwi85Cj2dUNMz\n5N7q5nFaY7D1rW2Ak2c5rZBXyp42NtcjW5518YPkX/VHSZFnVKkHtb4PvZ9PV1Gt\nZRGAX5D9s4DJnCAPbqVL/jh3kgAsss4eZuWvmCA562JX6mysoDMwMQYJKoZIhvcN\nAQkOMSQwIjAgBgNVHREEGTAXggpzaW5xbHkuYXBwgglzaW5xbHkucnUwCgYIKoZI\nzj0EAwIDaQAwZgIxAJh7wHFrmBYFSLIVAx1SpE3THXFq94MIe22dQPiR/7LoWtS3\ng55giulVbHcW+UsifAIxANqE2lhtonPXzmirXUtAW/YkaEQZn8nhiaxwQFOHOb16\n9Y6OQz9sXL2U3FeTkzCtZw==\n-----END CERTIFICATE REQUEST-----\n', form='pem')
+2026-03-09 16:38:27,972:DEBUG:certbot._internal.client:Will poll for certificate issuance until 2026-03-09 16:39:57.972644
+2026-03-09 16:38:27,973:DEBUG:acme.client:JWS payload:
+b'{\n  "csr": "MIIBLDCBsgIBADAAMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEd9aHwi85Cj2dUNMz5N7q5nFaY7D1rW2Ak2c5rZBXyp42NtcjW5518YPkX_VHSZFnVKkHtb4PvZ9PV1GtZRGAX5D9s4DJnCAPbqVL_jh3kgAsss4eZuWvmCA562JX6mysoDMwMQYJKoZIhvcNAQkOMSQwIjAgBgNVHREEGTAXggpzaW5xbHkuYXBwgglzaW5xbHkucnUwCgYIKoZIzj0EAwIDaQAwZgIxAJh7wHFrmBYFSLIVAx1SpE3THXFq94MIe22dQPiR_7LoWtS3g55giulVbHcW-UsifAIxANqE2lhtonPXzmirXUtAW_YkaEQZn8nhiaxwQFOHOb169Y6OQz9sXL2U3FeTkzCtZw"\n}'
+2026-03-09 16:38:27,973:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/finalize/3129824482/488806292842:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICJ0dDFzQ19pWEFaQ3VPRGMzR3EtUllkUGZiX1h2dUsySkNLQlhUOElZOFh5RHExNGtwSHMiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2ZpbmFsaXplLzMxMjk4MjQ0ODIvNDg4ODA2MjkyODQyIn0",
+  "signature": "uWq3EaWGRSzBaWhz7HxDcZAZOJAfANBEXqIWXU5Ltgg6wZrR7neVh7ESOshFVoeB17yrZvVFg_lWWV5fhHu1Gysl7fEfIbHrV32eAb8D7I813jeekem3AbDFbKRIGfHuK2VWvVSHlqA4538R8vPwAZqnB2BTGXB9FZZci5gu7YJfa7huEpYb-RlwU4s8BKFhNqUgcl3f4DK0tjj27ys5lb1ivHMFQzOmivKXAPDsczB79NSKxxoeYXTm9N1Y1ierOVTuirrsMLhljkxuQhwvr_PBKkjLtBfSjsCjejArioMZkeO7PI9f36EmXpI29-ruv5sRasjPCTO9Wzt1e2eb-g",
+  "payload": "ewogICJjc3IiOiAiTUlJQkxEQ0JzZ0lCQURBQU1IWXdFQVlIS29aSXpqMENBUVlGSzRFRUFDSURZZ0FFZDlhSHdpODVDajJkVU5NejVON3E1bkZhWTdEMXJXMkFrMmM1clpCWHlwNDJOdGNqVzU1MThZUGtYX1ZIU1pGblZLa0h0YjRQdlo5UFYxR3RaUkdBWDVEOXM0REpuQ0FQYnFWTF9qaDNrZ0Fzc3M0ZVp1V3ZtQ0E1NjJKWDZteXNvRE13TVFZSktvWklodmNOQVFrT01TUXdJakFnQmdOVkhSRUVHVEFYZ2dwemFXNXhiSGt1WVhCd2dnbHphVzV4YkhrdWNuVXdDZ1lJS29aSXpqMEVBd0lEYVFBd1pnSXhBSmg3d0hGcm1CWUZTTElWQXgxU3BFM1RIWEZxOTRNSWUyMmRRUGlSXzdMb1d0UzNnNTVnaXVsVmJIY1ctVXNpZkFJeEFOcUUybGh0b25QWHptaXJYVXRBV19Za2FFUVpuOG5oaWF4d1FGT0hPYjE2OVk2T1F6OXNYTDJVM0ZlVGt6Q3RadyIKfQ"
+}
+2026-03-09 16:38:28,419:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/finalize/3129824482/488806292842 HTTP/1.1" 200 586
+2026-03-09 16:38:28,419:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:28 GMT
+Content-Type: application/json
+Content-Length: 586
+Connection: keep-alive
+Boulder-Requester: 3129824482
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3129824482/488806292842
+Replay-Nonce: -nJW0ld37syM0qpvc8QJn_0xEEpKgM1YltoV1gP8z_Z5E8pjVHA
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "valid",
+  "expires": "2026-03-16T16:38:27Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "sinqly.ru"
+    },
+    {
+      "type": "dns",
+      "value": "sinqly.app"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670622237232",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670618058272"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3129824482/488806292842",
+  "certificate": "https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198"
+}
+2026-03-09 16:38:28,420:DEBUG:acme.client:Storing nonce: -nJW0ld37syM0qpvc8QJn_0xEEpKgM1YltoV1gP8z_Z5E8pjVHA
+2026-03-09 16:38:29,420:DEBUG:acme.client:JWS payload:
+b''
+2026-03-09 16:38:29,421:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/order/3129824482/488806292842:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkMzdzeU0wcXB2YzhRSm5fMHhFRXBLZ00xWWx0b1YxZ1A4el9aNUU4cGpWSEEiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL29yZGVyLzMxMjk4MjQ0ODIvNDg4ODA2MjkyODQyIn0",
+  "signature": "HvkzRaB8jTu-sx7UEaYPxcKa8j_qUS3LBkYb-WOvetIxijt22Fbg_4x7yK92g3b1zNS8ovt26NIgeP2-AxvHVG6P1azl251VhiV7gIUQdfsMqIKyXk86es-cCAanR2IAVL3LlKGKFzou1T6oaDK2OnVJx1LKO3hSlrrnr528fNDUsWPdu8aGphHSs2cNuzPOmyH5NFFfTgP-Q2bHVGJSVNJWITA7UNeSjXlxYstbb-891qHG_hISw5FE5gXIyIwWxX87wstJikdcZ1GOWZf28tWxoG5bGwe8cDgXVFLwJ1-QCh1Fmn2Xe2YP2Cdjty_Azy1KrUachtVj3zouW3EuWg",
+  "payload": ""
+}
+2026-03-09 16:38:29,612:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/order/3129824482/488806292842 HTTP/1.1" 200 586
+2026-03-09 16:38:29,612:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:29 GMT
+Content-Type: application/json
+Content-Length: 586
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
+Location: https://acme-v02.api.letsencrypt.org/acme/order/3129824482/488806292842
+Replay-Nonce: -nJW0ld3vDOIfFUrc4rXe2M0yJTNF2PvNUasIwVAEpR2cu9z4g0
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+{
+  "status": "valid",
+  "expires": "2026-03-16T16:38:27Z",
+  "identifiers": [
+    {
+      "type": "dns",
+      "value": "sinqly.ru"
+    },
+    {
+      "type": "dns",
+      "value": "sinqly.app"
+    }
+  ],
+  "authorizations": [
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670622237232",
+    "https://acme-v02.api.letsencrypt.org/acme/authz/3129824482/670618058272"
+  ],
+  "finalize": "https://acme-v02.api.letsencrypt.org/acme/finalize/3129824482/488806292842",
+  "certificate": "https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198"
+}
+2026-03-09 16:38:29,612:DEBUG:acme.client:Storing nonce: -nJW0ld3vDOIfFUrc4rXe2M0yJTNF2PvNUasIwVAEpR2cu9z4g0
+2026-03-09 16:38:29,612:DEBUG:acme.client:JWS payload:
+b''
+2026-03-09 16:38:29,613:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkM3ZET0lmRlVyYzRyWGUyTTB5SlRORjJQdk5VYXNJd1ZBRXBSMmN1OXo0ZzAiLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NlcnQvMDY4NjBhY2Y1NWMzYjNhMTI1MTc4YWQyNGU5OWYyMTE5MTk4In0",
+  "signature": "LzQ9g2AXJclDvTrJ3_9L5V1UlGGYQbSyUf5NL9PfA2hrMKoTD5QU_0xZ_OC30EhB9dm_7yFN6DJxg9nQJsX-HBqPvIEZEVSxOw4UOngM8ELS375VcR7RyQBFaTTtVBVYKYot0WOKEeC5uJJY4BOqcvQKGyZ4gZHynJYR_MnVYHW_lse3S2I_401hN_qj3tRDS6puREb0Bd3HcKQ8wiRvYTbFLtmAYjyWBHKL7bh6WwcLl5NjSBAYLRgV_yb5A-TxJkdcJqkAzkbYRXOL3Nm78wgaUGEI_3mNhULqhGvB8vDjlP_zfwDfn-XGLBd9o3WWLHKEnACSIdKVynEzpAFThw",
+  "payload": ""
+}
+2026-03-09 16:38:29,791:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/cert/06860acf55c3b3a125178ad24e99f2119198 HTTP/1.1" 200 2893
+2026-03-09 16:38:29,792:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:29 GMT
+Content-Type: application/pem-certificate-chain
+Content-Length: 2893
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198/1>;rel="alternate"
+Replay-Nonce: -nJW0ld3J0ItATHFr-dNd-Fjyi8JvIoyH0iqi5ei07gzuw5an8M
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+-----BEGIN CERTIFICATE-----
+MIIDpzCCAyygAwIBAgISBoYKz1XDs6ElF4rSTpnyEZGYMAoGCCqGSM49BAMDMDIx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQswCQYDVQQDEwJF
+NzAeFw0yNjAzMDkxNTM5NThaFw0yNjA2MDcxNTM5NTdaMBUxEzARBgNVBAMTCnNp
+bnFseS5hcHAwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAR31ofCLzkKPZ1Q0zPk3urm
+cVpjsPWtbYCTZzmtkFfKnjY21yNbnnXxg+Rf9UdJkWdUqQe1vg+9n09XUa1lEYBf
+kP2zgMmcIA9upUv+OHeSACyyzh5m5a+YIDnrYlfqbKyjggIgMIICHDAOBgNVHQ8B
+Af8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNV
+HQ4EFgQUQagztFVr8HtnaG9JU9GmFSGhs38wHwYDVR0jBBgwFoAUrkie3IcdRKBv
+2qLlYHQEeMKcAIAwMgYIKwYBBQUHAQEEJjAkMCIGCCsGAQUFBzAChhZodHRwOi8v
+ZTcuaS5sZW5jci5vcmcvMCAGA1UdEQQZMBeCCnNpbnFseS5hcHCCCXNpbnFseS5y
+dTATBgNVHSAEDDAKMAgGBmeBDAECATAtBgNVHR8EJjAkMCKgIKAehhxodHRwOi8v
+ZTcuYy5sZW5jci5vcmcvMjUuY3JsMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHYA
+yzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGc03bcGQAABAMARzBF
+AiBLfGQgGzmjwkRxKG4WhOT+MfbJL1t7xNH9XD2byr5yFwIhAIbz8PpVHJ4tjrSR
+vfwDW0TOLFk3dhiyX2Qt3q+fVUEOAH0AcX6V88I4im2x44RJPTHhWqliCHYtQgDg
+BQzQZ7WmYeIAAAGc03bccAAIAAAFAAtFhRYEAwBGMEQCIHZuhs9+s0kZ6FotvbFJ
+GJln8Gk+cxSrtuz/HPaGiCsIAiAeXJPCMdR0AHttdZzoeMnESEhPvWx4gMOt6LWb
+C+i6ozAKBggqhkjOPQQDAwNpADBmAjEA71JXk4hwjJfznvWc+MK6yS1dc8OqV8XJ
+R1VZBJKyYBsCfbNfl/2Lx0JE9JtCoLP7AjEAnYYHMZ5bJbf35LeZjpnOI//uPlKl
+o/8WM9RB7cTiWOO41pIQ6lqr5aHroqZS77BY
+-----END CERTIFICATE-----
+
+-----BEGIN CERTIFICATE-----
+MIIEVzCCAj+gAwIBAgIRAKp18eYrjwoiCWbTi7/UuqEwDQYJKoZIhvcNAQELBQAw
+TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh
+cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMjQwMzEzMDAwMDAw
+WhcNMjcwMzEyMjM1OTU5WjAyMQswCQYDVQQGEwJVUzEWMBQGA1UEChMNTGV0J3Mg
+RW5jcnlwdDELMAkGA1UEAxMCRTcwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAARB6AST
+CFh/vjcwDMCgQer+VtqEkz7JANurZxLP+U9TCeioL6sp5Z8VRvRbYk4P1INBmbef
+QHJFHCxcSjKmwtvGBWpl/9ra8HW0QDsUaJW2qOJqceJ0ZVFT3hbUHifBM/2jgfgw
+gfUwDgYDVR0PAQH/BAQDAgGGMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcD
+ATASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBSuSJ7chx1EoG/aouVgdAR4
+wpwAgDAfBgNVHSMEGDAWgBR5tFnme7bl5AFzgAiIyBpY9umbbjAyBggrBgEFBQcB
+AQQmMCQwIgYIKwYBBQUHMAKGFmh0dHA6Ly94MS5pLmxlbmNyLm9yZy8wEwYDVR0g
+BAwwCjAIBgZngQwBAgEwJwYDVR0fBCAwHjAcoBqgGIYWaHR0cDovL3gxLmMubGVu
+Y3Iub3JnLzANBgkqhkiG9w0BAQsFAAOCAgEAjx66fDdLk5ywFn3CzA1w1qfylHUD
+aEf0QZpXcJseddJGSfbUUOvbNR9N/QQ16K1lXl4VFyhmGXDT5Kdfcr0RvIIVrNxF
+h4lqHtRRCP6RBRstqbZ2zURgqakn/Xip0iaQL0IdfHBZr396FgknniRYFckKORPG
+yM3QKnd66gtMst8I5nkRQlAg/Jb+Gc3egIvuGKWboE1G89NTsN9LTDD3PLj0dUMr
+OIuqVjLB8pEC6yk9enrlrqjXQgkLEYhXzq7dLafv5Vkig6Gl0nuuqjqfp0Q1bi1o
+yVNAlXe6aUXw92CcghC9bNsKEO1+M52YY5+ofIXlS/SEQbvVYYBLZ5yeiglV6t3S
+M6H+vTG0aP9YHzLn/KVOHzGQfXDP7qM5tkf+7diZe7o2fw6O7IvN6fsQXEQQj8TJ
+UXJxv2/uJhcuy/tSDgXwHM8Uk34WNbRT7zGTGkQRX0gsbjAea/jYAoWv0ZvQRwpq
+Pe79D/i7Cep8qWnA+7AE/3B3S/3dEEYmc0lpe1366A/6GEgk3ktr9PEoQrLChs6I
+tu3wnNLB2euC8IKGLQFpGtOO/2/hiAKjyajaBP25w1jF0Wl8Bbqne3uZ2q1GyPFJ
+YRmT7/OXpmOH/FVLtwS+8ng1cAmpCujPwteJZNcDG0sF2n/sc0+SQf49fdyUK0ty
++VUwFj9tmWxyR/M=
+-----END CERTIFICATE-----
+
+2026-03-09 16:38:29,792:DEBUG:acme.client:Storing nonce: -nJW0ld3J0ItATHFr-dNd-Fjyi8JvIoyH0iqi5ei07gzuw5an8M
+2026-03-09 16:38:29,797:DEBUG:acme.client:JWS payload:
+b''
+2026-03-09 16:38:29,798:DEBUG:acme.client:Sending POST request to https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198/1:
+{
+  "protected": "eyJhbGciOiAiUlMyNTYiLCAia2lkIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2FjY3QvMzEyOTgyNDQ4MiIsICJub25jZSI6ICItbkpXMGxkM0owSXRBVEhGci1kTmQtRmp5aThKdklveUgwaXFpNWVpMDdnenV3NWFuOE0iLCAidXJsIjogImh0dHBzOi8vYWNtZS12MDIuYXBpLmxldHNlbmNyeXB0Lm9yZy9hY21lL2NlcnQvMDY4NjBhY2Y1NWMzYjNhMTI1MTc4YWQyNGU5OWYyMTE5MTk4LzEifQ",
+  "signature": "LHm3hQRVEo4mtIJAjHvj4D3gYk75HmhfsU_HnfG1sMiGEWMBg7hJkkEUS6CzAbzi42PvmsZR0pJFOlK6oIRJLtnLotmko06G6J37xQFmvte_reDqdbaVAjOBxkIEhX4ZTNCCzMaqZvMsGxYR6nOcL95aBfahFDojjn6ik66ExwxsImeX-u6cSXeHLfkecLiKsMsYwzFFtaxdF-QFPEnyyzyjYVW7Qz7nCwLrfzN1RWiUts8uoDjRyOqpen9daKWvy1sg61hRq2tolCMd0nqOtGco0TFtnEqqwjVdE0D6Ee8yJCPlwOehH9IytHhV0cXmyf21Si_jcG0FGXDXQvXJCQ",
+  "payload": ""
+}
+2026-03-09 16:38:29,976:DEBUG:urllib3.connectionpool:https://acme-v02.api.letsencrypt.org:443 "POST /acme/cert/06860acf55c3b3a125178ad24e99f2119198/1 HTTP/1.1" 200 2328
+2026-03-09 16:38:29,977:DEBUG:acme.client:Received response:
+HTTP 200
+Server: nginx
+Date: Mon, 09 Mar 2026 16:38:29 GMT
+Content-Type: application/pem-certificate-chain
+Content-Length: 2328
+Connection: keep-alive
+Cache-Control: public, max-age=0, no-cache
+Link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index", <https://acme-v02.api.letsencrypt.org/acme/cert/06860acf55c3b3a125178ad24e99f2119198/0>;rel="alternate"
+Replay-Nonce: -nJW0ld3LPLdWqMSuMxONuorKHZW0XjET0kfpHcdDxvvvGzRD_g
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=604800
+
+-----BEGIN CERTIFICATE-----
+MIIDpzCCAyygAwIBAgISBoYKz1XDs6ElF4rSTpnyEZGYMAoGCCqGSM49BAMDMDIx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQswCQYDVQQDEwJF
+NzAeFw0yNjAzMDkxNTM5NThaFw0yNjA2MDcxNTM5NTdaMBUxEzARBgNVBAMTCnNp
+bnFseS5hcHAwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAR31ofCLzkKPZ1Q0zPk3urm
+cVpjsPWtbYCTZzmtkFfKnjY21yNbnnXxg+Rf9UdJkWdUqQe1vg+9n09XUa1lEYBf
+kP2zgMmcIA9upUv+OHeSACyyzh5m5a+YIDnrYlfqbKyjggIgMIICHDAOBgNVHQ8B
+Af8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNV
+HQ4EFgQUQagztFVr8HtnaG9JU9GmFSGhs38wHwYDVR0jBBgwFoAUrkie3IcdRKBv
+2qLlYHQEeMKcAIAwMgYIKwYBBQUHAQEEJjAkMCIGCCsGAQUFBzAChhZodHRwOi8v
+ZTcuaS5sZW5jci5vcmcvMCAGA1UdEQQZMBeCCnNpbnFseS5hcHCCCXNpbnFseS5y
+dTATBgNVHSAEDDAKMAgGBmeBDAECATAtBgNVHR8EJjAkMCKgIKAehhxodHRwOi8v
+ZTcuYy5sZW5jci5vcmcvMjUuY3JsMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHYA
+yzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGc03bcGQAABAMARzBF
+AiBLfGQgGzmjwkRxKG4WhOT+MfbJL1t7xNH9XD2byr5yFwIhAIbz8PpVHJ4tjrSR
+vfwDW0TOLFk3dhiyX2Qt3q+fVUEOAH0AcX6V88I4im2x44RJPTHhWqliCHYtQgDg
+BQzQZ7WmYeIAAAGc03bccAAIAAAFAAtFhRYEAwBGMEQCIHZuhs9+s0kZ6FotvbFJ
+GJln8Gk+cxSrtuz/HPaGiCsIAiAeXJPCMdR0AHttdZzoeMnESEhPvWx4gMOt6LWb
+C+i6ozAKBggqhkjOPQQDAwNpADBmAjEA71JXk4hwjJfznvWc+MK6yS1dc8OqV8XJ
+R1VZBJKyYBsCfbNfl/2Lx0JE9JtCoLP7AjEAnYYHMZ5bJbf35LeZjpnOI//uPlKl
+o/8WM9RB7cTiWOO41pIQ6lqr5aHroqZS77BY
+-----END CERTIFICATE-----
+
+-----BEGIN CERTIFICATE-----
+MIICtzCCAjygAwIBAgIRAMWKhaLGI0XgqMRSU4efWTowCgYIKoZIzj0EAwMwTzEL
+MAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2VhcmNo
+IEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDIwHhcNMjQwMzEzMDAwMDAwWhcN
+MjcwMzEyMjM1OTU5WjAyMQswCQYDVQQGEwJVUzEWMBQGA1UEChMNTGV0J3MgRW5j
+cnlwdDELMAkGA1UEAxMCRTcwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAARB6ASTCFh/
+vjcwDMCgQer+VtqEkz7JANurZxLP+U9TCeioL6sp5Z8VRvRbYk4P1INBmbefQHJF
+HCxcSjKmwtvGBWpl/9ra8HW0QDsUaJW2qOJqceJ0ZVFT3hbUHifBM/2jgfgwgfUw
+DgYDVR0PAQH/BAQDAgGGMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDATAS
+BgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBSuSJ7chx1EoG/aouVgdAR4wpwA
+gDAfBgNVHSMEGDAWgBR8Qpau3ktIO/qS+J6Mz22LqXI3lTAyBggrBgEFBQcBAQQm
+MCQwIgYIKwYBBQUHMAKGFmh0dHA6Ly94Mi5pLmxlbmNyLm9yZy8wEwYDVR0gBAww
+CjAIBgZngQwBAgEwJwYDVR0fBCAwHjAcoBqgGIYWaHR0cDovL3gyLmMubGVuY3Iu
+b3JnLzAKBggqhkjOPQQDAwNpADBmAjEA/e5N+wjAk945cpaFxGaeMC13fyvdbNzX
+lRg9HNdElxi5mXdI4az2CykNU07iFwqEAjEAihPCDkw4b1BvfLg8VNLLuaMpn1Rb
+Z1682chR6zNRCseyie4SjyTCdkvsAa+omQSf
+-----END CERTIFICATE-----
+
+2026-03-09 16:38:29,977:DEBUG:acme.client:Storing nonce: -nJW0ld3LPLdWqMSuMxONuorKHZW0XjET0kfpHcdDxvvvGzRD_g
+2026-03-09 16:38:29,977:INFO:certbot._internal.client:Non-standard path(s), might not work with crontab installed by your operating system package manager
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/archive/npm-7.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Creating directory /etc/letsencrypt/live/npm-7.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Writing certificate to /etc/letsencrypt/live/npm-7/cert.pem.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Writing private key to /etc/letsencrypt/live/npm-7/privkey.pem.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Writing chain to /etc/letsencrypt/live/npm-7/chain.pem.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Writing full chain to /etc/letsencrypt/live/npm-7/fullchain.pem.
+2026-03-09 16:38:29,978:DEBUG:certbot._internal.storage:Writing README to /etc/letsencrypt/live/npm-7/README.
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var account=b49608f026948f26eb7bc4be542f929e (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var key_type=ecdsa (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var elliptic_curve=secp384r1 (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var preferred_chain=ISRG Root X1 (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var pref_challs=['http-01'] (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var config_dir=/etc/letsencrypt (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var work_dir=/tmp/letsencrypt-lib (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var logs_dir=/data/logs (set by user).
+2026-03-09 16:38:29,986:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-03-09 16:38:29,986:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
+2026-03-09 16:38:29,986:DEBUG:certbot.configuration:Var webroot_path=['/data/letsencrypt-acme-challenge'] (set by user).
+2026-03-09 16:38:29,987:DEBUG:certbot.configuration:Var webroot_path=['/data/letsencrypt-acme-challenge'] (set by user).
+2026-03-09 16:38:29,987:DEBUG:certbot.configuration:Var webroot_map={'webroot_path'} (set by user).
+2026-03-09 16:38:29,988:DEBUG:certbot._internal.display.obj:Notifying user: 
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/npm-7/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/npm-7/privkey.pem
+This certificate expires on 2026-06-07.
+These files will be updated when the certificate renews.
+2026-03-09 16:38:29,988:DEBUG:certbot._internal.display.obj:Notifying user: NEXT STEPS:
+2026-03-09 16:38:29,988:DEBUG:certbot._internal.display.obj:Notifying user: - The certificate will need to be renewed before it expires. Certbot can automatically renew the certificate in the background, but you may need to take steps to enable that functionality. See https://certbot.org/renewal-setup for instructions.
+2026-03-09 16:38:29,990:DEBUG:certbot._internal.display.obj:Notifying user: If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le

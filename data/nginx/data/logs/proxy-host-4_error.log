@@ -1,0 +1,1 @@
+2026/03/16 03:06:43 [warn] 881#881: *414023 a client request body is buffered to a temporary file /tmp/nginx/body/2/16/0000172162, client: 34.171.127.28, server: go-click.ru, request: "POST / HTTP/1.1", host: "go-click.ru", referrer: "https://go-click.ru/"

@@ -1,0 +1,8 @@
+2026/03/16 06:32:37 [error] 881#881: *416661 open() "/data/letsencrypt-acme-challenge/.well-known/acme-challenge/*" failed (2: No such file or directory), client: 185.177.72.30, server: sinqly.app, request: "GET /.well-known/acme-challenge/* HTTP/1.1", host: "sinqly.ru"
+2026/03/16 06:33:15 [warn] 882#882: *416942 a client request body is buffered to a temporary file /tmp/nginx/body/0/17/0000172170, client: 34.122.245.253, server: sinqly.app, request: "POST / HTTP/1.1", host: "sinqly.app", referrer: "https://sinqly.app/"
+2026/03/16 06:35:34 [warn] 881#881: *417942 a client request body is buffered to a temporary file /tmp/nginx/body/5/17/0000172175, client: 34.171.127.28, server: sinqly.app, request: "POST / HTTP/1.1", host: "sinqly.ru", referrer: "https://sinqly.ru/"
+2026/03/16 06:35:34 [warn] 882#882: *417943 a client request body is buffered to a temporary file /tmp/nginx/body/6/17/0000172176, client: 34.171.127.28, server: sinqly.app, request: "POST / HTTP/1.1", host: "sinqly.app", referrer: "https://sinqly.app/"
+2026/03/16 18:16:37 [warn] 895#895: *822112 using uninitialized "server" variable while logging request, client: 167.172.66.102, server: sinqly.app
+2026/03/17 01:42:43 [warn] 965#965: *834531 using uninitialized "server" variable while logging request, client: 35.209.202.171, server: sinqly.app
+2026/03/17 03:49:36 [warn] 965#965: *839117 using uninitialized "server" variable while logging request, client: 34.12.184.144, server: sinqly.app
+2026/03/17 06:09:11 [warn] 964#964: *841729 using uninitialized "server" variable while logging request, client: 2.58.56.62, server: sinqly.app
